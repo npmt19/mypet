@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MYPET" />
+  <meta name="theme-color" content="#FAF7F2" id="theme-color-meta" />
+  <title>MYPET</title>
+  <!-- Browser Tab SVG Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E28566'/%3E%3Cstop offset='100%25' stop-color='%23C86342'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Cg fill='%23FAF7F2'%3E%3Cellipse cx='146' cy='218' rx='36' ry='48' transform='rotate(-18 146 218)'/%3E%3Cellipse cx='216' cy='154' rx='36' ry='50' transform='rotate(-6 216 154)'/%3E%3Cellipse cx='296' cy='154' rx='36' ry='50' transform='rotate(6 296 154)'/%3E%3Cellipse cx='366' cy='218' rx='36' ry='48' transform='rotate(18 366 218)'/%3E%3Cpath d='M256 238c-56 0-108 46-108 98 0 34 26 56 58 56 20 0 36-8 50-8s30 8 50 8c32 0 58-22 58-56 0-52-52-98-108-98z'/%3E%3C/g%3E%3Cpath d='M256 346c-4-4-28-22-28-38 0-11 9-19 19-19 6 0 11 3 9 7 2-4 7-7 13-7 10 0 19 8 19 19 0 16-24 34-28 38a3 3 0 0 1-4 0z' fill='%23D97757'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" id="apple-touch-icon-link" href="" />
+  <link rel="manifest" id="manifest-link" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (Warm Modern Light / Dark)
+       ========================================================================== */
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --surface: #F3EDE4;
+      --border: #EBE3D9;
+      --text: #2C241E;
+      --muted: #786D64;
+      --primary: #D97757;
+      --primary-soft: rgba(217, 119, 87, 0.13);
+      --primary-hover: #C46445;
+      --sage: #6B9E87;
+      --sage-soft: rgba(107, 158, 135, 0.14);
+      --warning: #D99B38;
+      --warning-soft: rgba(217, 155, 56, 0.15);
+      --danger: #D45D5D;
+      --danger-soft: rgba(212, 93, 93, 0.14);
+      --blue: #5B8FB9;
+      --blue-soft: rgba(91, 143, 185, 0.14);
+      --purple: #9B7EBD;
+      --purple-soft: rgba(155, 126, 189, 0.14);
+      --shadow-sm: 0 2px 8px rgba(44, 36, 30, 0.04);
+      --shadow-md: 0 8px 24px rgba(44, 36, 30, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-height: 70px;
+      --header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1C1917;
+      --card: #262320;
+      --surface: #312D29;
+      --border: #3B3631;
+      --text: #F5F0EB;
+      --muted: #A89F95;
+      --primary: #E0876A;
+      --primary-soft: rgba(224, 135, 106, 0.18);
+      --primary-hover: #EC987C;
+      --sage: #7DB099;
+      --sage-soft: rgba(125, 176, 153, 0.18);
+      --warning: #E5B054;
+      --warning-soft: rgba(229, 176, 84, 0.18);
+      --danger: #E07070;
+      --danger-soft: rgba(224, 112, 112, 0.18);
+      --blue: #76A9D1;
+      --blue-soft: rgba(118, 169, 209, 0.18);
+      --purple: #B396D4;
+      --purple-soft: rgba(179, 150, 212, 0.18);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES (iPhone/Safari PWA Optimized)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* >= 16px prevents iOS Safari auto-zoom on input focus */
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 16px;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       3. APP SHELL: HEADER, MAIN, BOTTOM NAV, FAB
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: calc(var(--header-height) + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .app-header {
+      background: rgba(28, 25, 23, 0.88);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 680px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(217, 119, 87, 0.28);
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .app-main {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-height) + 92px + env(safe-area-inset-bottom));
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Floating Action Button (+) */
+    .fab-btn {
+      position: fixed;
+      right: max(18px, calc(50% - 340px + 18px));
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E28566, #C86342);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(217, 119, 87, 0.44);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .fab-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       4. CARDS, BADGES & BUTTONS
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+      gap: 8px;
+    }
+
+    .section-header:first-child { margin-top: 4px; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .card-clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .card-clickable:active { transform: scale(0.985); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-sage { background: var(--sage-soft); color: var(--sage); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-muted { background: var(--surface); color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-sage { background: var(--sage-soft); color: var(--sage); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-full { width: 100%; padding: 13px 16px; font-size: 15px; }
+
+    .text-muted { color: var(--muted); }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+
+    /* ==========================================================================
+       5. PET CARDS, AVATARS & HORIZONTAL TABS
+       ========================================================================== */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .pet-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pet-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      overflow: hidden;
+    }
+
+    .avatar-lg { width: 76px; height: 76px; border-radius: 22px; font-size: 36px; }
+    .avatar-sm { width: 32px; height: 32px; border-radius: 10px; font-size: 16px; border-width: 1px; }
+
+    .pet-info { flex: 1; min-width: 0; }
+
+    .pet-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pet-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Non-wrapping Horizontal Scrollable Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 119, 87, 0.3);
+    }
+
+    /* ==========================================================================
+       6. REMINDER & RECORD TIMELINE CARDS + FULL MULTI-PHOTO GRID
+       ========================================================================== */
+    .reminder-card {
+      border-left: 4px solid var(--warning);
+      padding: 14px 16px;
+    }
+    .reminder-card.overdue { border-left-color: var(--danger); }
+
+    .reminder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .reminder-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .record-card { padding: 15px; }
+
+    .record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .record-title { font-size: 15px; font-weight: 700; margin: 0; }
+
+    /* Timeline Photo Grid: 1 photo -> clean single; 2 photos -> 2 cols; 3+ -> 3 cols (shows ALL!) */
+    .timeline-photo-grid {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .timeline-photo-grid.count-1 {
+      grid-template-columns: 1fr;
+    }
+    .timeline-photo-grid.count-1 .timeline-photo {
+      aspect-ratio: 16 / 10;
+      max-height: 260px;
+    }
+    .timeline-photo-grid.count-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .timeline-photo-grid.count-3plus {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .timeline-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: var(--surface);
+      transition: opacity 0.15s ease;
+    }
+    .timeline-photo:active { opacity: 0.85; }
+
+    .record-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cost-tag { font-weight: 700; color: var(--primary); font-size: 14px; }
+
+    /* ==========================================================================
+       7. FORMS, DUAL PHOTO UPLOADER & THUMBNAIL PREVIEW GRID
+       ========================================================================== */
+    .form-group { margin-bottom: 15px; }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus { border-color: var(--primary); }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .pet-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .pet-check-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .pet-check-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .pet-check-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Dual Photo Action Buttons */
+    .photo-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .photo-picker-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+    .photo-picker-btn:active { transform: scale(0.97); }
+    .photo-picker-btn.camera-btn {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .photo-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .photo-preview-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .next-date-preview {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       8. MODALS, SWIPEABLE LIGHTBOX GALLERY & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 16, 13, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      animation: slideUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet { border-radius: 24px; max-height: 88vh; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-footer {
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: transform 0.15s ease;
+    }
+    .quick-item:active { transform: scale(0.97); }
+
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Fullscreen Lightbox Gallery */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(12, 10, 9, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: max(16px, env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .lightbox-counter {
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .lightbox-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFF;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 16px 72px;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(var(--header-height) + 12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 300;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==========================================================================
+       9. CHARTS, STATS & EMPTY STATES
+       ========================================================================== */
+    .chart-box { width: 100%; overflow: hidden; }
+    .stats-filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .legend-list {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--muted); }
+    .empty-icon { font-size: 40px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="btn-back" class="icon-btn" style="display:none;" aria-label="Quay lại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <!-- Crisp MYPET Logo Icon -->
+        <svg id="header-logo" class="brand-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E28566"/>
+              <stop offset="100%" stop-color="#C86342"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="120" fill="url(#logoGrad)"/>
+          <g fill="#FAF7F2">
+            <ellipse cx="146" cy="218" rx="36" ry="48" transform="rotate(-18 146 218)"/>
+            <ellipse cx="216" cy="154" rx="36" ry="50" transform="rotate(-6 216 154)"/>
+            <ellipse cx="296" cy="154" rx="36" ry="50" transform="rotate(6 296 154)"/>
+            <ellipse cx="366" cy="218" rx="36" ry="48" transform="rotate(18 366 218)"/>
+            <path d="M256 238c-56 0-108 46-108 98 0 34 26 56 58 56 20 0 36-8 50-8s30 8 50 8c32 0 58-22 58-56 0-52-52-98-108-98z"/>
+          </g>
+          <path d="M256 346c-4-4-28-22-28-38 0-11 9-19 19-19 6 0 11 3 9 7 2-4 7-7 13-7 10 0 19 8 19 19 0 16-24 34-28 38a3 3 0 0 1-4 0z" fill="#D97757"/>
+        </svg>
+        <h1 class="header-title" id="header-title">MYPET</h1>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-theme" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main" id="app-main"></main>
+
+  <!-- Floating Action Button (+) -->
+  <button id="btn-fab" class="fab-btn" aria-label="Ghi nhanh">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="nav-item" data-view="pets">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+        <span>Thú cưng</span>
+      </button>
+      <button class="nav-item" data-view="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <span>Thống kê</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Cài đặt</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- Swipeable Lightbox Gallery -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
+    </div>
+    <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Ảnh phóng to" />
+    </div>
+    <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Ảnh sau">›</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. PWA ICON GENERATOR (Canvas 180x180 & 512x512) & DYNAMIC MANIFEST
+       ========================================================================== */
+    function renderMypetIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 512;
+      ctx.scale(s, s);
+
+      // Warm gradient rounded background (#E28566 -> #C86342)
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, '#E28566');
+      grad.addColorStop(1, '#C86342');
+      ctx.fillStyle = grad;
+      const r = 112;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(512 - r, 0);
+      ctx.quadraticCurveTo(512, 0, 512, r);
+      ctx.lineTo(512, 512 - r);
+      ctx.quadraticCurveTo(512, 512, 512 - r, 512);
+      ctx.lineTo(r, 512);
+      ctx.quadraticCurveTo(0, 512, 0, 512 - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cream paw print (#FAF7F2)
+      ctx.fillStyle = '#FAF7F2';
+      const toes = [
+        { x: 146, y: 218, rx: 36, ry: 48, rot: -0.31 },
+        { x: 216, y: 154, rx: 36, ry: 50, rot: -0.10 },
+        { x: 296, y: 154, rx: 36, ry: 50, rot: 0.10 },
+        { x: 366, y: 218, rx: 36, ry: 48, rot: 0.31 }
+      ];
+      toes.forEach(t => {
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        ctx.rotate(t.rot);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, t.rx, t.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Main paw pad
+      ctx.beginPath();
+      ctx.moveTo(256, 238);
+      ctx.bezierCurveTo(200, 238, 148, 284, 148, 336);
+      ctx.bezierCurveTo(148, 370, 174, 392, 206, 392);
+      ctx.bezierCurveTo(226, 392, 242, 384, 256, 384);
+      ctx.bezierCurveTo(270, 384, 286, 392, 306, 392);
+      ctx.bezierCurveTo(338, 392, 364, 370, 364, 336);
+      ctx.bezierCurveTo(364, 284, 312, 238, 256, 238);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle warm heart inside paw pad
+      ctx.fillStyle = '#D97757';
+      ctx.beginPath();
+      ctx.moveTo(256, 348);
+      ctx.bezierCurveTo(234, 330, 224, 318, 224, 304);
+      ctx.bezierCurveTo(224, 292, 233, 284, 244, 284);
+      ctx.bezierCurveTo(250, 284, 254, 288, 256, 293);
+      ctx.bezierCurveTo(258, 288, 262, 284, 268, 284);
+      ctx.bezierCurveTo(279, 284, 288, 292, 288, 304);
+      ctx.bezierCurveTo(288, 318, 278, 330, 256, 348);
+      ctx.closePath();
+      ctx.fill();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function setupPwaIconsAndManifest() {
+      const icon180 = renderMypetIconDataUrl(180);
+      const icon512 = renderMypetIconDataUrl(512);
+      const appleLink = document.getElementById('apple-touch-icon-link');
+      appleLink.href = icon180;
+
+      // Prefer static icon.png if user uploaded it to the same folder (e.g., GitHub Pages)
+      try {
+        const res = await fetch('icon.png', { method: 'HEAD' });
+        if (res.ok) appleLink.href = 'icon.png';
+      } catch {
+        // Ignore on file:// or offline without icon.png
+      }
+
+      const manifest = {
+        name: 'MYPET',
+        short_name: 'MYPET',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#FAF7F2',
+        theme_color: '#D97757',
+        icons: [
+          { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+    }
+
+    function downloadMypetIcon() {
+      const dataUrl = renderMypetIconDataUrl(512);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'icon.png';
+      a.click();
+      showToast('Đã tải icon.png (512×512)!');
+    }
+
+    /* ==========================================================================
+       2. INDEXEDDB STORAGE LAYER (PetCareDB v2: Backward Compatible)
+       Stores: pets, vaccines, groomings, meals, medicals, weights, photos
+       ========================================================================== */
+    const DB_NAME = 'PetCareDB';
+    const DB_VERSION = 2;
+    const TYPE_TO_STORE = {
+      vaccine: 'vaccines',
+      grooming: 'groomings',
+      meal: 'meals',
+      health: 'medicals',
+      weight: 'weights'
+    };
+    let dbInstance = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          const stores = ['pets', 'vaccines', 'groomings', 'meals', 'medicals', 'weights', 'photos'];
+          stores.forEach(name => {
+            if (!db.objectStoreNames.contains(name)) {
+              db.createObjectStore(name, { keyPath: 'id' });
+            }
+          });
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbGetAll(storeName) {
+      const db = await openDB();
+      if (!db.objectStoreNames.contains(storeName)) return [];
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(storeName, item) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(item);
+        tx.oncomplete = () => resolve(item);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDelete(storeName, id) {
+      const db = await openDB();
+      if (!db.objectStoreNames.contains(storeName)) return;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbClear(storeName) {
+      const db = await openDB();
+      if (!db.objectStoreNames.contains(storeName)) return;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // Automatically migrate any legacy v1 'records' / 'images' stores into v2 stores
+    async function migrateLegacyStoresIfNeeded() {
+      const db = await openDB();
+      if (db.objectStoreNames.contains('images')) {
+        const oldImgs = await dbGetAll('images');
+        for (const img of oldImgs) {
+          await dbPut('photos', { id: img.id, dataUrl: img.dataUrl });
+        }
+        if (oldImgs.length) await dbClear('images');
+      }
+      if (db.objectStoreNames.contains('records')) {
+        const oldRecs = await dbGetAll('records');
+        for (const r of oldRecs) {
+          const store = TYPE_TO_STORE[r.type];
+          if (store) {
+            const migrated = { ...r, photoIds: getRecordPhotoIds(r) };
+            delete migrated.imageIds;
+            await dbPut(store, migrated);
+          }
+        }
+        if (oldRecs.length) await dbClear('records');
+      }
+    }
+
+    /* ==========================================================================
+       3. APP STATE & CONSTANTS
+       ========================================================================== */
+    const state = {
+      view: 'home', // 'home' | 'pets' | 'pet-detail' | 'stats' | 'settings'
+      selectedPetId: null,
+      petTab: 'vaccine', // 'vaccine' | 'grooming' | 'meal' | 'health' | 'weight'
+      pets: [],
+      records: [], // unified in-memory list with .type
+      photosMap: new Map(), // id -> dataUrl
+      statsFilter: {
+        mode: 'month',
+        year: new Date().getFullYear(),
+        month: new Date().getMonth() + 1,
+        petId: 'all'
+      }
+    };
+
+    const VACCINE_CATEGORIES = ['Tiêm 7 bệnh', 'Tiêm dại', 'Tiêm hàng năm', 'Trị ve', 'Sổ giun', 'Khác'];
+    const GROOMING_SERVICES = ['Tắm vệ sinh', 'Cắt tỉa lông', 'Cắt móng', 'Vệ sinh tai', 'Khác'];
+    const MEAL_TIMES = ['Sáng', 'Trưa', 'Chiều', 'Tối'];
+    const EATING_STATUS = ['Ăn hết', 'Ăn ít', 'Bỏ bữa'];
+
+    const VACCINE_REMIND_OPTIONS = [
+      { value: 'none', label: 'Không nhắc' },
+      { value: '3w', label: '3 tuần' },
+      { value: '4w', label: '4 tuần' },
+      { value: '1m', label: '1 tháng' },
+      { value: '2m', label: '2 tháng' },
+      { value: '3m', label: '3 tháng' },
+      { value: '4m', label: '4 tháng' },
+      { value: '5m', label: '5 tháng' },
+      { value: '6m', label: '6 tháng' },
+      { value: '7m', label: '7 tháng' },
+      { value: '8m', label: '8 tháng' },
+      { value: '9m', label: '9 tháng' },
+      { value: '10m', label: '10 tháng' },
+      { value: '11m', label: '11 tháng' },
+      { value: '12m', label: '1 năm' }
+    ];
+
+    const GROOMING_REMIND_OPTIONS = [
+      { value: 'none', label: 'Không nhắc' },
+      { value: '1w', label: '1 tuần' },
+      { value: '2w', label: '2 tuần' },
+      { value: '3w', label: '3 tuần' },
+      { value: '1m', label: '1 tháng' },
+      { value: '2m', label: '2 tháng' },
+      { value: '3m', label: '3 tháng' },
+      { value: '4m', label: '4 tháng' },
+      { value: '5m', label: '5 tháng' },
+      { value: '6m', label: '6 tháng' },
+      { value: '7m', label: '7 tháng' },
+      { value: '8m', label: '8 tháng' },
+      { value: '9m', label: '9 tháng' },
+      { value: '10m', label: '10 tháng' },
+      { value: '11m', label: '11 tháng' },
+      { value: '12m', label: '1 năm' }
+    ];
+
+    /* ==========================================================================
+       4. UTILITY FUNCTIONS (Dates, Currency, Image Compression, ICS)
+       ========================================================================== */
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateVN(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Backward compatible photoIds extractor
+    function getRecordPhotoIds(r) {
+      if (!r) return [];
+      if (Array.isArray(r.photoIds) && r.photoIds.length) return r.photoIds;
+      if (Array.isArray(r.imageIds) && r.imageIds.length) return r.imageIds;
+      if (r.photoId) return [r.photoId];
+      return [];
+    }
+
+    function calcNextDate(dateStr, interval) {
+      if (!dateStr || !interval || interval === 'none') return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const num = parseInt(interval, 10);
+      if (interval.endsWith('w')) dt.setDate(dt.getDate() + num * 7);
+      else if (interval.endsWith('m')) dt.setMonth(dt.getMonth() + num);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function daysDiffFromToday(targetDateStr) {
+      if (!targetDateStr) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = targetDateStr.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function calcAge(birthDateStr) {
+      if (!birthDateStr) return 'Chưa rõ tuổi';
+      const [y, m, d] = birthDateStr.split('-').map(Number);
+      const birth = new Date(y, m - 1, d);
+      const now = new Date();
+      let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+      if (now.getDate() < birth.getDate()) months--;
+      if (months < 0) return 'Mới sinh';
+      if (months < 1) return 'Dưới 1 tháng';
+      if (months < 12) return `${months} tháng`;
+      const years = Math.floor(months / 12);
+      const rem = months % 12;
+      return rem > 0 ? `${years} tuổi ${rem} tháng` : `${years} tuổi`;
+    }
+
+    function formatVND(num) {
+      if (!num || isNaN(num)) return '0đ';
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
+    }
+
+    function formatNumberInput(val) {
+      const digits = String(val || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function parseVND(str) {
+      const digits = String(str || '').replace(/\D/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    // Compress image via Canvas (max 900px, JPEG 0.78)
+    function compressImage(file, maxSize = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height >= width && height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Export .ics calendar file
+    function downloadICS(title, dateStr, description = '') {
+      const d = dateStr.replace(/-/g, '');
+      const nextDay = new Date(dateStr);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const dEnd = nextDay.toISOString().slice(0, 10).replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//MYPET//VN',
+        'BEGIN:VEVENT',
+        `UID:${uid('ics')}@mypet`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+        `DTSTART;VALUE=DATE:${d}`,
+        `DTEND;VALUE=DATE:${dEnd}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${description.replace(/\n/g, '\\n')}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT9H',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Nhắc lịch MYPET: ${title}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mypet-lich-${d}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file lịch (.ics)');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ==========================================================================
+       5. DATA LOADING & HELPERS
+       ========================================================================== */
+    async function loadAllData() {
+      const [pets, vaccines, groomings, meals, medicals, weights, photos] = await Promise.all([
+        dbGetAll('pets'),
+        dbGetAll('vaccines'),
+        dbGetAll('groomings'),
+        dbGetAll('meals'),
+        dbGetAll('medicals'),
+        dbGetAll('weights'),
+        dbGetAll('photos')
+      ]);
+
+      state.pets = pets.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      const unified = [
+        ...vaccines.map(r => ({ ...r, type: 'vaccine', photoIds: getRecordPhotoIds(r) })),
+        ...groomings.map(r => ({ ...r, type: 'grooming', photoIds: getRecordPhotoIds(r) })),
+        ...meals.map(r => ({ ...r, type: 'meal', photoIds: getRecordPhotoIds(r) })),
+        ...medicals.map(r => ({ ...r, type: 'health', photoIds: getRecordPhotoIds(r) })),
+        ...weights.map(r => ({ ...r, type: 'weight', photoIds: [] }))
+      ];
+
+      state.records = unified.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      state.photosMap = new Map(photos.map(p => [p.id, p.dataUrl]));
+    }
+
+    function getPetById(id) {
+      return state.pets.find(p => p.id === id);
+    }
+
+    function getPetAvatarHtml(pet, sizeClass = '') {
+      const avatarKey = pet?.avatarId || pet?.photoId;
+      if (avatarKey && state.photosMap.has(avatarKey)) {
+        return `<img class="avatar ${sizeClass}" src="${state.photosMap.get(avatarKey)}" alt="${escapeHtml(pet.name)}" />`;
+      }
+      const emoji = pet?.species === 'Mèo' ? '🐱' : pet?.species === 'Chó' ? '🐶' : '🐾';
+      return `<div class="avatar ${sizeClass}">${emoji}</div>`;
+    }
+
+    function getPetWeightHistory(petId) {
+      const entries = [];
+      state.records.forEach(r => {
+        if (r.petIds && r.petIds.includes(petId) && r.weight && Number(r.weight) > 0) {
+          entries.push({
+            id: r.id,
+            date: r.date,
+            weight: Number(r.weight),
+            source: r.type,
+            note: r.note || r.title || r.category || '',
+            createdAt: r.createdAt || 0
+          });
+        }
+      });
+      return entries.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return b.createdAt - a.createdAt;
+      });
+    }
+
+    function getLatestWeight(petId) {
+      const hist = getPetWeightHistory(petId);
+      return hist.length ? `${hist[0].weight} kg` : null;
+    }
+
+    function hasActiveHealthIssue(petId) {
+      return state.records.some(r => r.type === 'health' && r.petIds?.includes(petId) && r.status === 'Đang theo dõi');
+    }
+
+    function getUpcomingReminders() {
+      const list = [];
+      state.records.forEach(r => {
+        if ((r.type === 'vaccine' || r.type === 'grooming') && r.nextDate && !r.reminderDone) {
+          const diff = daysDiffFromToday(r.nextDate);
+          if (diff !== null && diff <= 14) list.push({ record: r, diff });
+        }
+      });
+      return list.sort((a, b) => a.diff - b.diff);
+    }
+
+    function estimateStorageMB() {
+      let bytes = 0;
+      state.photosMap.forEach(url => { bytes += (url ? url.length * 0.75 : 0); });
+      bytes += JSON.stringify(state.pets).length + JSON.stringify(state.records).length;
+      return (bytes / (1024 * 1024)).toFixed(2);
+    }
+
+    /* ==========================================================================
+       6. THEME MANAGEMENT (Light / Dark)
+       ========================================================================== */
+    function initTheme() {
+      const saved = localStorage.getItem('mypet_theme') || localStorage.getItem('petcare_theme') || 'light';
+      applyTheme(saved);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('mypet_theme', theme);
+      document.getElementById('theme-color-meta').setAttribute('content', theme === 'dark' ? '#1C1917' : '#FAF7F2');
+      const btn = document.getElementById('btn-theme');
+      btn.innerHTML = theme === 'dark'
+        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    /* ==========================================================================
+       7. NAVIGATION & RENDER ROUTER
+       ========================================================================== */
+    function navigate(view, petId = null) {
+      state.view = view;
+      if (petId !== null) state.selectedPetId = petId;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.view === view || (view === 'pet-detail' && btn.dataset.view === 'pets');
+        btn.classList.toggle('active', isActive);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function render() {
+      const main = document.getElementById('app-main');
+      const backBtn = document.getElementById('btn-back');
+      const logoEl = document.getElementById('header-logo');
+      const titleEl = document.getElementById('header-title');
+
+      if (state.view === 'pet-detail') {
+        const pet = getPetById(state.selectedPetId);
+        if (!pet) return navigate('pets');
+        backBtn.style.display = 'inline-flex';
+        logoEl.style.display = 'none';
+        titleEl.textContent = pet.name;
+        main.innerHTML = renderPetDetail(pet);
+        return;
+      }
+
+      backBtn.style.display = 'none';
+      logoEl.style.display = 'block';
+      if (state.view === 'home') {
+        titleEl.textContent = 'MYPET';
+        main.innerHTML = renderHome();
+      } else if (state.view === 'pets') {
+        titleEl.textContent = 'Thú cưng';
+        main.innerHTML = renderPetsList();
+      } else if (state.view === 'stats') {
+        titleEl.textContent = 'Thống kê';
+        main.innerHTML = renderStats();
+      } else if (state.view === 'settings') {
+        titleEl.textContent = 'Cài đặt';
+        main.innerHTML = renderSettings();
+      }
+    }
+
+    /* ==========================================================================
+       8. VIEW RENDERERS: HOME, PETS, PET DETAIL, STATS, SETTINGS
+       ========================================================================== */
+    function renderHome() {
+      const reminders = getUpcomingReminders();
+      const recentRecords = state.records.slice(0, 5);
+      let html = '';
+
+      html += `
+        <div class="section-header">
+          <h2 class="section-title">🔔 Nhắc lịch tiêm & tắm tỉa</h2>
+          ${reminders.length ? `<span class="badge badge-primary">${reminders.length} lịch</span>` : ''}
+        </div>
+      `;
+
+      if (reminders.length === 0) {
+        html += `<div class="card" style="text-align:center; padding:18px; color:var(--muted);">✨ Không có lịch tiêm hay tắm cắt tỉa nào sắp tới hạn trong 14 ngày tới.</div>`;
+      } else {
+        reminders.forEach(({ record, diff }) => {
+          const isOverdue = diff < 0;
+          const badgeClass = isOverdue ? 'badge-danger' : 'badge-warning';
+          const badgeText = isOverdue ? `Quá hạn ${Math.abs(diff)} ngày` : (diff === 0 ? 'Hôm nay' : `Còn ${diff} ngày`);
+          const petNames = (record.petIds || []).map(id => getPetById(id)?.name).filter(Boolean).join(', ');
+          const itemTitle = record.type === 'vaccine'
+            ? `💉 ${record.category === 'Khác' ? (record.customCategory || 'Tiêm phòng') : record.category}`
+            : `🛁 ${(record.services || ['Tắm & Tỉa']).join(', ')}`;
+
+          html += `
+            <div class="card reminder-card ${isOverdue ? 'overdue' : ''}">
+              <div class="reminder-top">
+                <div>
+                  <div class="fw-700" style="font-size:15px;">${escapeHtml(itemTitle)}</div>
+                  <div class="text-sm text-muted" style="margin-top:2px;">
+                    ${escapeHtml(petNames)} • Hạn: <strong>${formatDateVN(record.nextDate)}</strong>
+                  </div>
+                </div>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="reminder-actions">
+                <button class="btn btn-sm btn-secondary" onclick="handleExportICS('${record.id}')">📅 + Lịch (.ics)</button>
+                <button class="btn btn-sm btn-sage" onclick="handleCompleteReminder('${record.id}')">✓ Đã làm</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `
+        <div class="section-header">
+          <h2 class="section-title">🐾 Thú cưng (${state.pets.length})</h2>
+          <button class="btn btn-sm btn-secondary" onclick="openPetForm()">+ Thêm bé</button>
+        </div>
+      `;
+
+      if (state.pets.length === 0) {
+        html += `
+          <div class="card empty-state">
+            <div class="empty-icon">🐾</div>
+            <div class="fw-600" style="color:var(--text); margin-bottom:6px;">Chào mừng đến với MYPET</div>
+            <div class="text-sm" style="margin-bottom:14px;">Thêm hồ sơ bé đầu tiên hoặc dùng dữ liệu mẫu để trải nghiệm ngay.</div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openPetForm()">+ Thêm thú cưng</button>
+              <button class="btn btn-secondary" onclick="createSampleData()">✨ Tạo dữ liệu mẫu</button>
+            </div>
+          </div>
+        `;
+      } else {
+        html += `<div class="pet-grid">${state.pets.map(renderPetCard).join('')}</div>`;
+      }
+
+      html += `<div class="section-header"><h2 class="section-title">📝 Nhật ký gần đây</h2></div>`;
+      if (recentRecords.length === 0) {
+        html += `<div class="card text-sm text-muted" style="text-align:center;">Chưa có hoạt động nào. Nhấn nút <strong>+</strong> để ghi nhanh nhé!</div>`;
+      } else {
+        html += recentRecords.map(r => renderRecordCard(r, true)).join('');
+      }
+
+      return html;
+    }
+
+    function renderPetCard(pet) {
+      const weight = getLatestWeight(pet.id);
+      const sick = hasActiveHealthIssue(pet.id);
+      return `
+        <div class="card card-clickable pet-card" onclick="navigate('pet-detail', '${pet.id}')">
+          ${getPetAvatarHtml(pet)}
+          <div class="pet-info">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <h3 class="pet-name">${escapeHtml(pet.name)}</h3>
+              ${sick ? `<span class="badge badge-danger" style="font-size:11px; padding:2px 8px;">🩺 Theo dõi</span>` : ''}
+            </div>
+            <div class="pet-meta">
+              <span>${escapeHtml(pet.breed || pet.species || 'Thú cưng')}</span>
+              <span>•</span>
+              <span>${calcAge(pet.birthDate)}</span>
+            </div>
+            ${weight ? `<div style="margin-top:6px;"><span class="badge badge-muted">⚖️ ${weight}</span></div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPetsList() {
+      let html = `
+        <div class="section-header">
+          <h2 class="section-title">Danh sách thú cưng (${state.pets.length})</h2>
+          <button class="btn btn-sm btn-primary" onclick="openPetForm()">+ Thêm bé</button>
+        </div>
+      `;
+      if (state.pets.length === 0) {
+        html += `
+          <div class="card empty-state">
+            <div class="empty-icon">🐕</div>
+            <div class="fw-600" style="color:var(--text); margin-bottom:6px;">Chưa có bé nào trong MYPET</div>
+            <button class="btn btn-primary" onclick="openPetForm()" style="margin-top:8px;">+ Thêm thú cưng đầu tiên</button>
+          </div>
+        `;
+      } else {
+        html += `<div class="pet-grid">${state.pets.map(renderPetCard).join('')}</div>`;
+      }
+      return html;
+    }
+
+    function renderPetDetail(pet) {
+      const weight = getLatestWeight(pet.id);
+      const sick = hasActiveHealthIssue(pet.id);
+      const tabs = [
+        { id: 'vaccine', label: '💉 Tiêm phòng' },
+        { id: 'grooming', label: '🛁 Tắm & Tỉa' },
+        { id: 'meal', label: '🥣 Bữa ăn' },
+        { id: 'health', label: '🩺 Bệnh án' },
+        { id: 'weight', label: '⚖️ Cân nặng' }
+      ];
+
+      let html = `
+        <div class="card">
+          <div style="display:flex; gap:14px; align-items:center;">
+            ${getPetAvatarHtml(pet, 'avatar-lg')}
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h2 style="margin:0; font-size:20px;">${escapeHtml(pet.name)}</h2>
+                ${sick ? `<span class="badge badge-danger">Đang theo dõi bệnh</span>` : ''}
+              </div>
+              <div class="text-sm text-muted" style="margin-top:3px;">
+                ${escapeHtml(pet.species || '')}${pet.breed ? ' • ' + escapeHtml(pet.breed) : ''} • ${calcAge(pet.birthDate)}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <span class="badge badge-primary">⚖️ ${weight || 'Chưa cân'}</span>
+                <button class="btn btn-sm btn-secondary" onclick="openRecordForm('weight', { petIds: ['${pet.id}'] })">+ Cân</button>
+                <button class="btn btn-sm btn-secondary" onclick="openPetForm('${pet.id}')">Sửa</button>
+                <button class="btn btn-sm btn-danger" onclick="confirmDeletePet('${pet.id}')">Xóa</button>
+              </div>
+            </div>
+          </div>
+          ${pet.note ? `<div class="text-sm text-muted" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">${escapeHtml(pet.note)}</div>` : ''}
+        </div>
+
+        <div class="tabs-bar">
+          ${tabs.map(t => `<button class="tab-pill ${state.petTab === t.id ? 'active' : ''}" onclick="switchPetTab('${t.id}')">${t.label}</button>`).join('')}
+        </div>
+      `;
+
+      const tabAddLabels = {
+        vaccine: '+ Thêm mũi tiêm / sổ giun',
+        grooming: '+ Thêm lịch tắm / cắt tỉa',
+        meal: '+ Ghi bữa ăn',
+        health: '+ Thêm bệnh án',
+        weight: '+ Ghi cân nặng mới'
+      };
+      html += `
+        <div style="margin-bottom:14px;">
+          <button class="btn btn-primary btn-full" onclick="openRecordForm('${state.petTab}', { petIds: ['${pet.id}'] })">${tabAddLabels[state.petTab]}</button>
+        </div>
+      `;
+
+      if (state.petTab === 'weight') {
+        html += renderWeightTab(pet.id);
+      } else {
+        const list = state.records.filter(r => r.type === state.petTab && r.petIds?.includes(pet.id));
+        if (list.length === 0) {
+          html += `<div class="card empty-state"><div class="text-sm">Chưa có ghi chép nào trong mục này.</div></div>`;
+        } else {
+          html += list.map(r => renderRecordCard(r, false)).join('');
+        }
+      }
+
+      return html;
+    }
+
+    function switchPetTab(tab) {
+      state.petTab = tab;
+      render();
+    }
+
+    function renderWeightTab(petId) {
+      const history = getPetWeightHistory(petId);
+      if (history.length === 0) {
+        return `<div class="card empty-state"><div class="empty-icon">⚖️</div><div class="text-sm">Chưa có dữ liệu cân nặng nào.</div></div>`;
+      }
+
+      const chartData = [...history].reverse();
+      let svgHtml = '';
+      if (chartData.length >= 2) {
+        const W = 560, H = 180, padX = 36, padY = 24;
+        const weights = chartData.map(d => d.weight);
+        const minW = Math.min(...weights);
+        const maxW = Math.max(...weights);
+        const range = maxW - minW || 1;
+        const pts = chartData.map((d, i) => {
+          const x = padX + (i / (chartData.length - 1)) * (W - padX * 2);
+          const y = H - padY - ((d.weight - minW) / range) * (H - padY * 2);
+          return { x, y, ...d };
+        });
+
+        let pathD = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cpX = (pts[i].x + pts[i + 1].x) / 2;
+          pathD += ` C ${cpX} ${pts[i].y}, ${cpX} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+        }
+        const areaD = `${pathD} L ${pts[pts.length - 1].x} ${H - padY} L ${pts[0].x} ${H - padY} Z`;
+
+        svgHtml = `
+          <div class="card chart-box">
+            <div class="fw-700 text-sm" style="margin-bottom:8px;">Biểu đồ cân nặng (kg)</div>
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+              <defs>
+                <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path d="${areaD}" fill="url(#wGrad)"/>
+              <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+              ${pts.map(p => `
+                <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${p.weight}</text>
+                <text x="${p.x}" y="${H - 4}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.date.slice(5).replace('-', '/')}</text>
+              `).join('')}
+            </svg>
+          </div>
+        `;
+      }
+
+      const sourceLabels = { weight: 'Cân riêng', vaccine: 'Tiêm phòng', grooming: 'Tắm & Tỉa', health: 'Bệnh án' };
+      const listHtml = history.map(item => `
+        <div class="card" style="padding:12px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="fw-700" style="font-size:16px; color:var(--primary);">${item.weight} kg</div>
+            <div class="text-xs text-muted">${formatDateVN(item.date)} • ${sourceLabels[item.source] || ''}${item.note ? ' • ' + escapeHtml(item.note) : ''}</div>
+          </div>
+          ${item.source === 'weight' ? `
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-secondary" onclick="openRecordForm('weight', null, '${item.id}')">Sửa</button>
+              <button class="btn btn-sm btn-danger" onclick="confirmDeleteRecord('${item.id}', 'weight')">Xóa</button>
+            </div>
+          ` : `<span class="badge badge-muted">Từ ${sourceLabels[item.source]}</span>`}
+        </div>
+      `).join('');
+
+      return svgHtml + listHtml;
+    }
+
+    function renderRecordCard(r, showPetNames = false) {
+      const petNames = (r.petIds || []).map(id => getPetById(id)?.name).filter(Boolean);
+      const isShared = petNames.length > 1;
+      let icon = '📝', title = '', subBadge = '';
+
+      if (r.type === 'vaccine') {
+        icon = '💉';
+        title = r.category === 'Khác' ? (r.customCategory || 'Tiêm phòng') : r.category;
+        if (r.nextDate && !r.reminderDone) subBadge = `<span class="badge badge-sage">Nhắc: ${formatDateVN(r.nextDate)}</span>`;
+      } else if (r.type === 'grooming') {
+        icon = '🛁';
+        title = (r.services && r.services.length) ? r.services.join(', ') : 'Tắm & Cắt tỉa';
+        const loc = r.location === 'Ra tiệm' ? (r.shopName ? `Tại ${r.shopName}` : 'Ra tiệm') : 'Tự làm ở nhà';
+        subBadge = `<span class="badge badge-blue">${escapeHtml(loc)}</span>`;
+      } else if (r.type === 'meal') {
+        icon = '🥣';
+        title = `Bữa ${r.mealTime || 'ăn'}`;
+        const stClass = r.eatingStatus === 'Ăn hết' ? 'badge-sage' : r.eatingStatus === 'Bỏ bữa' ? 'badge-danger' : 'badge-warning';
+        if (r.eatingStatus) subBadge = `<span class="badge ${stClass}">${escapeHtml(r.eatingStatus)}</span>`;
+      } else if (r.type === 'health') {
+        icon = '🩺';
+        title = r.title || 'Theo dõi sức khỏe';
+        const isTracking = r.status === 'Đang theo dõi';
+        subBadge = `<button class="badge ${isTracking ? 'badge-danger' : 'badge-sage'}" onclick="toggleHealthStatus('${r.id}')" title="Chạm để đổi trạng thái">${isTracking ? '⏳ Đang theo dõi' : '✓ Đã khỏi'}</button>`;
+      } else if (r.type === 'weight') {
+        icon = '⚖️';
+        title = `Cân nặng: ${r.weight} kg`;
+      }
+
+      // Render ALL photos in a responsive grid (1, 2, or 3+ columns)
+      const validPhotoIds = getRecordPhotoIds(r).filter(id => state.photosMap.has(id));
+      let photosHtml = '';
+      if (validPhotoIds.length > 0) {
+        const gridClass = validPhotoIds.length === 1 ? 'count-1' : (validPhotoIds.length === 2 ? 'count-2' : 'count-3plus');
+        photosHtml = `
+          <div class="timeline-photo-grid ${gridClass}">
+            ${validPhotoIds.map((pid, idx) => `
+              <img class="timeline-photo" src="${state.photosMap.get(pid)}" onclick="openLightboxGallery('${r.id}', ${idx})" alt="Ảnh ${idx + 1}" loading="lazy" />
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card record-card">
+          <div class="record-header">
+            <div style="min-width:0;">
+              <h4 class="record-title">${icon} ${escapeHtml(title)}</h4>
+              <div class="text-xs text-muted" style="margin-top:3px;">
+                ${formatDateVN(r.date)}
+                ${(showPetNames || isShared) && petNames.length ? ` • <strong>${escapeHtml(petNames.join(', '))}</strong>` : ''}
+                ${r.weight && r.type !== 'weight' ? ` • ⚖️ ${r.weight} kg` : ''}
+              </div>
+            </div>
+            ${subBadge}
+          </div>
+          ${r.note ? `<div class="text-sm" style="white-space:pre-line; margin-top:4px;">${escapeHtml(r.note)}</div>` : ''}
+          ${photosHtml}
+          <div class="record-footer">
+            <div>
+              ${r.cost > 0 ? `<span class="cost-tag">${formatVND(r.cost)}</span>${isShared ? ` <span class="text-xs text-muted">(chung ${petNames.length} bé)</span>` : ''}` : `<span class="text-xs text-muted">Không có chi phí</span>`}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${(r.type === 'vaccine' || r.type === 'grooming') && r.nextDate && !r.reminderDone ? `<button class="btn btn-sm btn-secondary" onclick="handleExportICS('${r.id}')">📅 .ics</button>` : ''}
+              <button class="btn btn-sm btn-secondary" onclick="openRecordForm('${r.type}', null, '${r.id}')">Sửa</button>
+              <button class="btn btn-sm btn-danger" onclick="confirmDeleteRecord('${r.id}', '${r.type}')">Xóa</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. STATS VIEW (Smart Shared Cost Calculation + SVG Donut)
+       ========================================================================== */
+    function renderStats() {
+      const f = state.statsFilter;
+      const filtered = state.records.filter(r => {
+        if (!r.cost || r.cost <= 0) return false;
+        if (f.petId !== 'all' && (!r.petIds || !r.petIds.includes(f.petId))) return false;
+        if (f.mode === 'month') return r.date.startsWith(`${f.year}-${String(f.month).padStart(2, '0')}`);
+        if (f.mode === 'year') return r.date.startsWith(String(f.year));
+        return true;
+      });
+
+      const totals = { vaccine: 0, grooming: 0, health: 0, meal: 0 };
+      let grandTotal = 0;
+
+      const items = filtered.map(r => {
+        const count = (r.petIds && r.petIds.length) ? r.petIds.length : 1;
+        const effectiveCost = f.petId === 'all' ? r.cost : (r.cost / count);
+        if (totals[r.type] !== undefined) totals[r.type] += effectiveCost;
+        grandTotal += effectiveCost;
+        return { record: r, effectiveCost, isSplit: f.petId !== 'all' && count > 1, splitCount: count };
+      });
+
+      const cats = [
+        { key: 'vaccine', label: 'Tiêm phòng', color: 'var(--primary)', val: totals.vaccine },
+        { key: 'grooming', label: 'Tắm & Tỉa', color: 'var(--blue)', val: totals.grooming },
+        { key: 'health', label: 'Bệnh án', color: 'var(--danger)', val: totals.health },
+        { key: 'meal', label: 'Ăn uống', color: 'var(--sage)', val: totals.meal }
+      ];
+
+      const radius = 56, circumference = 2 * Math.PI * radius;
+      let offset = 0;
+      const circles = cats.map(c => {
+        const pct = grandTotal > 0 ? c.val / grandTotal : 0;
+        const dash = pct * circumference;
+        const el = `<circle cx="72" cy="72" r="${radius}" fill="none" stroke="${c.color}" stroke-width="18" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="-${offset}" transform="rotate(-90 72 72)"/>`;
+        offset += dash;
+        return el;
+      }).join('');
+
+      const periodText = f.mode === 'month' ? `Tháng ${f.month}/${f.year}` : f.mode === 'year' ? `Năm ${f.year}` : 'Tất cả thời gian';
+
+      return `
+        <div class="stats-filter-row">
+          <button class="chip ${f.mode === 'month' ? 'selected' : ''}" onclick="setStatsMode('month')">Theo tháng</button>
+          <button class="chip ${f.mode === 'year' ? 'selected' : ''}" onclick="setStatsMode('year')">Theo năm</button>
+          <button class="chip ${f.mode === 'all' ? 'selected' : ''}" onclick="setStatsMode('all')">Tất cả</button>
+        </div>
+
+        ${f.mode !== 'all' ? `
+          <div class="period-nav">
+            <button class="btn btn-sm btn-secondary" onclick="shiftStatsPeriod(-1)">◀ Trước</button>
+            <strong style="font-size:15px;">${periodText}</strong>
+            <button class="btn btn-sm btn-secondary" onclick="shiftStatsPeriod(1)">Sau ▶</button>
+          </div>
+        ` : ''}
+
+        <div class="tabs-bar">
+          <button class="tab-pill ${f.petId === 'all' ? 'active' : ''}" onclick="setStatsPet('all')">🐾 Tất cả các bé</button>
+          ${state.pets.map(p => `<button class="tab-pill ${f.petId === p.id ? 'active' : ''}" onclick="setStatsPet('${p.id}')">${escapeHtml(p.name)}</button>`).join('')}
+        </div>
+
+        <div class="card">
+          <div class="text-sm text-muted">Tổng chi tiêu (${periodText})</div>
+          <div style="font-size:28px; font-weight:800; color:var(--primary); margin:4px 0 14px;">${formatVND(grandTotal)}</div>
+          <div class="donut-wrap">
+            <svg width="144" height="144" viewBox="0 0 144 144">
+              <circle cx="72" cy="72" r="${radius}" fill="none" stroke="var(--surface)" stroke-width="18"/>
+              ${circles}
+            </svg>
+            <div class="legend-list">
+              ${cats.map(c => {
+                const pct = grandTotal > 0 ? Math.round((c.val / grandTotal) * 100) : 0;
+                return `<div class="legend-item"><span><span class="legend-dot" style="background:${c.color};"></span>${c.label} (${pct}%)</span><strong>${formatVND(c.val)}</strong></div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header"><h2 class="section-title">Chi tiết các khoản chi (${items.length})</h2></div>
+        ${items.length === 0 ? `<div class="card empty-state"><div class="text-sm">Không có khoản chi nào trong kỳ này.</div></div>` : items.map(({ record, effectiveCost, isSplit, splitCount }) => {
+          const label = record.type === 'vaccine' ? (record.category === 'Khác' ? record.customCategory : record.category)
+            : record.type === 'grooming' ? (record.services || ['Tắm & Tỉa']).join(', ')
+            : record.type === 'health' ? (record.title || 'Khám bệnh')
+            : `Bữa ${record.mealTime || 'ăn'}`;
+          return `
+            <div class="card" style="padding:12px 15px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="min-width:0;">
+                <div class="fw-600" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(label)}</div>
+                <div class="text-xs text-muted">${formatDateVN(record.date)}${isSplit ? ` • Chia đều cho ${splitCount} bé` : ''}</div>
+              </div>
+              <div class="cost-tag" style="flex-shrink:0;">${formatVND(effectiveCost)}</div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function setStatsMode(mode) { state.statsFilter.mode = mode; render(); }
+    function setStatsPet(petId) { state.statsFilter.petId = petId; render(); }
+    function shiftStatsPeriod(delta) {
+      const f = state.statsFilter;
+      if (f.mode === 'month') {
+        f.month += delta;
+        if (f.month < 1) { f.month = 12; f.year--; }
+        if (f.month > 12) { f.month = 1; f.year++; }
+      } else if (f.mode === 'year') {
+        f.year += delta;
+      }
+      render();
+    }
+
+    /* ==========================================================================
+       10. SETTINGS VIEW (Backup, Download icon.png, Storage Stats, Sample Data)
+       ========================================================================== */
+    function renderSettings() {
+      const usedMB = estimateStorageMB();
+      return `
+        <div class="card">
+          <h3 style="margin:0 0 8px;">📊 Bộ nhớ MYPET trên máy</h3>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center;">
+            <div style="background:var(--bg); padding:10px; border-radius:12px;">
+              <div class="fw-700" style="font-size:18px; color:var(--primary);">${state.pets.length}</div>
+              <div class="text-xs text-muted">Thú cưng</div>
+            </div>
+            <div style="background:var(--bg); padding:10px; border-radius:12px;">
+              <div class="fw-700" style="font-size:18px; color:var(--sage);">${state.photosMap.size}</div>
+              <div class="text-xs text-muted">Ảnh đã nén</div>
+            </div>
+            <div style="background:var(--bg); padding:10px; border-radius:12px;">
+              <div class="fw-700" style="font-size:18px; color:var(--blue);">${usedMB} MB</div>
+              <div class="text-xs text-muted">Dung lượng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">🎨 Biểu tượng ứng dụng MYPET</h3>
+          <p class="text-sm text-muted" style="margin:0 0 12px;">
+            Tải file <strong>icon.png</strong> (512×512) nếu bạn muốn upload kèm lên GitHub Pages để biểu tượng ngoài màn hình chính iPhone luôn hiển thị sắc nét nhất.
+          </p>
+          <button class="btn btn-secondary btn-full" onclick="downloadMypetIcon()">⬇️ Tải icon MYPET (icon.png)</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">💾 Sao lưu & Khôi phục</h3>
+          <p class="text-sm text-muted" style="margin:0 0 12px;">
+            Xuất toàn bộ dữ liệu thú cưng, nhật ký và ảnh ra file JSON để cất giữ hoặc chuyển sang điện thoại khác.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-primary btn-full" onclick="exportBackup()">⬇️ Xuất file sao lưu (.json)</button>
+            <label class="btn btn-secondary btn-full" style="cursor:pointer;">
+              ⬆️ Khôi phục từ file (.json)
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">✨ Dữ liệu dùng thử</h3>
+          <p class="text-sm text-muted" style="margin:0 0 12px;">
+            Tạo nhanh 3 thú cưng mẫu kèm lịch tiêm, tắm tỉa, bữa ăn chung, bệnh án và cân nặng.
+          </p>
+          <button class="btn btn-sage btn-full" onclick="createSampleData()">🐾 Tạo dữ liệu mẫu</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px; color:var(--danger);">⚠️ Vùng nguy hiểm</h3>
+          <button class="btn btn-danger btn-full" onclick="confirmResetAll()">🗑️ Xóa tất cả dữ liệu</button>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       11. MODALS: QUICK ACTION, PET FORM, RECORD FORMS (MULTI-PHOTO)
+       ========================================================================== */
+    function openModal(html) {
+      document.getElementById('modal-sheet').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function openQuickMenu() {
+      if (state.pets.length === 0) {
+        showToast('Hãy thêm thú cưng đầu tiên trước nhé!');
+        return openPetForm();
+      }
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Ghi nhanh</h3>
+          <button class="icon-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="quick-grid">
+            <button class="quick-item" onclick="openRecordForm('meal')">
+              <div class="quick-icon" style="background:var(--sage-soft);">🥣</div>
+              <div><div class="fw-700">Bữa ăn chung</div><div class="text-xs text-muted">Chọn nhiều ảnh & bé</div></div>
+            </button>
+            <button class="quick-item" onclick="openRecordForm('vaccine')">
+              <div class="quick-icon" style="background:var(--primary-soft);">💉</div>
+              <div><div class="fw-700">Tiêm phòng</div><div class="text-xs text-muted">Sổ giun, ve, vắc-xin</div></div>
+            </button>
+            <button class="quick-item" onclick="openRecordForm('grooming')">
+              <div class="quick-icon" style="background:var(--blue-soft);">🛁</div>
+              <div><div class="fw-700">Tắm & Tỉa</div><div class="text-xs text-muted">Spa, cắt móng, lông</div></div>
+            </button>
+            <button class="quick-item" onclick="openRecordForm('health')">
+              <div class="quick-icon" style="background:var(--danger-soft);">🩺</div>
+              <div><div class="fw-700">Bệnh án</div><div class="text-xs text-muted">Triệu chứng, đơn thuốc</div></div>
+            </button>
+            <button class="quick-item" onclick="openRecordForm('weight')">
+              <div class="quick-icon" style="background:var(--warning-soft);">⚖️</div>
+              <div><div class="fw-700">Cân nặng</div><div class="text-xs text-muted">Cập nhật số ký</div></div>
+            </button>
+            <button class="quick-item" onclick="openPetForm()">
+              <div class="quick-icon" style="background:var(--purple-soft);">🐾</div>
+              <div><div class="fw-700">Thêm thú cưng</div><div class="text-xs text-muted">Tạo hồ sơ bé mới</div></div>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    // --- PET FORM ---
+    let tempAvatarDataUrl = null;
+    function openPetForm(editId = null) {
+      const pet = editId ? getPetById(editId) : null;
+      const existingAvatarKey = pet?.avatarId || pet?.photoId;
+      tempAvatarDataUrl = existingAvatarKey ? state.photosMap.get(existingAvatarKey) : null;
+
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${pet ? 'Sửa thông tin thú cưng' : 'Thêm thú cưng mới'}</h3>
+          <button class="icon-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group" style="display:flex; align-items:center; gap:14px;">
+            <div id="pet-avatar-preview">
+              ${tempAvatarDataUrl ? `<img class="avatar avatar-lg" src="${tempAvatarDataUrl}" />` : `<div class="avatar avatar-lg">🐾</div>`}
+            </div>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              📷 Chọn ảnh đại diện
+              <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tên thú cưng *</label>
+            <input type="text" id="pet-name" class="form-control" placeholder="VD: Bông, Mochi, Cậu Vàng..." value="${escapeHtml(pet?.name || '')}" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Loài</label>
+              <select id="pet-species" class="form-control">
+                <option value="Chó" ${pet?.species === 'Chó' ? 'selected' : ''}>Chó</option>
+                <option value="Mèo" ${pet?.species === 'Mèo' ? 'selected' : ''}>Mèo</option>
+                <option value="Khác" ${pet?.species === 'Khác' ? 'selected' : ''}>Khác</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Giống</label>
+              <input type="text" id="pet-breed" class="form-control" placeholder="VD: Corgi, Anh lông ngắn" value="${escapeHtml(pet?.breed || '')}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ngày sinh (ước lượng)</label>
+            <input type="date" id="pet-birth" class="form-control" value="${pet?.birthDate || ''}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi chú chung</label>
+            <textarea id="pet-note" class="form-control" placeholder="VD: Dị ứng gà, sợ tiếng máy sấy...">${escapeHtml(pet?.note || '')}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" style="flex:1;" onclick="closeModal()">Hủy</button>
+          <button class="btn btn-primary" style="flex:2;" onclick="savePet('${editId || ''}')">Lưu thú cưng</button>
+        </div>
+      `);
+    }
+
+    async function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempAvatarDataUrl = await compressImage(file, 500, 0.78);
+      document.getElementById('pet-avatar-preview').innerHTML = `<img class="avatar avatar-lg" src="${tempAvatarDataUrl}" />`;
+    }
+
+    async function savePet(editId) {
+      const name = document.getElementById('pet-name').value.trim();
+      if (!name) return showToast('Vui lòng nhập tên thú cưng');
+
+      const existing = editId ? getPetById(editId) : null;
+      let avatarId = existing?.avatarId || existing?.photoId || null;
+
+      if (tempAvatarDataUrl && (!avatarId || state.photosMap.get(avatarId) !== tempAvatarDataUrl)) {
+        avatarId = uid('photo');
+        await dbPut('photos', { id: avatarId, dataUrl: tempAvatarDataUrl });
+        state.photosMap.set(avatarId, tempAvatarDataUrl);
+      }
+
+      const pet = {
+        id: existing ? existing.id : uid('pet'),
+        name,
+        species: document.getElementById('pet-species').value,
+        breed: document.getElementById('pet-breed').value.trim(),
+        birthDate: document.getElementById('pet-birth').value,
+        note: document.getElementById('pet-note').value.trim(),
+        avatarId,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      await dbPut('pets', pet);
+      await loadAllData();
+      closeModal();
+      showToast(existing ? 'Đã cập nhật thú cưng' : 'Đã thêm thú cưng mới');
+      render();
+    }
+
+    // --- RECORD FORM (vaccine, grooming, meal, health, weight) ---
+    let formState = {
+      type: 'meal',
+      editId: null,
+      previousRecordId: null,
+      petIds: [],
+      services: [],
+      eatingStatus: 'Ăn hết',
+      healthStatus: 'Đang theo dõi',
+      location: 'Tự làm ở nhà',
+      photos: [], // array of { id, dataUrl, isNew }
+      isCompressing: false
+    };
+
+    function openRecordForm(type, prefill = null, editId = null) {
+      const existing = editId ? state.records.find(r => r.id === editId) : null;
+      const defaultPets = existing ? [...existing.petIds]
+        : (prefill?.petIds ? [...prefill.petIds]
+          : (state.view === 'pet-detail' && state.selectedPetId ? [state.selectedPetId]
+            : (type === 'meal' ? state.pets.map(p => p.id) : (state.pets[0] ? [state.pets[0].id] : []))));
+
+      formState = {
+        type,
+        editId,
+        previousRecordId: prefill?.previousRecordId || null,
+        petIds: defaultPets,
+        services: existing?.services ? [...existing.services] : (prefill?.services ? [...prefill.services] : ['Tắm vệ sinh']),
+        eatingStatus: existing?.eatingStatus || 'Ăn hết',
+        healthStatus: existing?.status || 'Đang theo dõi',
+        location: existing?.location || 'Tự làm ở nhà',
+        photos: getRecordPhotoIds(existing).map(id => ({ id, dataUrl: state.photosMap.get(id), isNew: false })).filter(p => p.dataUrl),
+        isCompressing: false
+      };
+
+      const titles = {
+        vaccine: existing ? 'Sửa lịch tiêm phòng' : 'Thêm tiêm phòng / phòng bệnh',
+        grooming: existing ? 'Sửa lịch tắm & cắt tỉa' : 'Thêm lịch tắm & cắt tỉa',
+        meal: existing ? 'Sửa bữa ăn' : 'Ghi bữa ăn hàng ngày',
+        health: existing ? 'Sửa bệnh án' : 'Thêm bệnh án',
+        weight: existing ? 'Sửa cân nặng' : 'Ghi cân nặng'
+      };
+
+      const dateVal = existing?.date || todayStr();
+      const costVal = existing?.cost ? formatNumberInput(existing.cost) : '';
+      const weightVal = existing?.weight || '';
+      const noteVal = existing?.note || '';
+      const allowMultiPet = ['meal', 'grooming', 'vaccine'].includes(type);
+
+      let bodyHtml = `
+        <div class="form-group">
+          <div class="form-label">
+            <span>Chọn thú cưng *</span>
+            ${allowMultiPet && state.pets.length > 1 ? `<button type="button" class="text-xs fw-600" style="color:var(--primary);" onclick="toggleSelectAllPets()">Chọn tất cả</button>` : ''}
+          </div>
+          <div class="pet-check-grid" id="pet-check-grid">
+            ${state.pets.map(p => `
+              <div class="pet-check-card ${formState.petIds.includes(p.id) ? 'selected' : ''}" data-pet-id="${p.id}" onclick="toggleFormPet('${p.id}', ${allowMultiPet})">
+                ${getPetAvatarHtml(p, 'avatar-sm')}
+                <span class="pet-check-name">${escapeHtml(p.name)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (type === 'vaccine') {
+        const catVal = existing?.category || prefill?.category || 'Tiêm 7 bệnh';
+        const remindVal = existing?.remindInterval || prefill?.remindInterval || 'none';
+        bodyHtml += `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày tiêm *</label>
+              <input type="date" id="rec-date" class="form-control" value="${dateVal}" onchange="updateNextDatePreview()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hạng mục *</label>
+              <select id="rec-category" class="form-control" onchange="toggleCustomCat()">
+                ${VACCINE_CATEGORIES.map(c => `<option value="${c}" ${catVal === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-group" id="custom-cat-wrap" style="display:${catVal === 'Khác' ? 'block' : 'none'};">
+            <label class="form-label">Tên mũi tiêm / thuốc khác</label>
+            <input type="text" id="rec-custom-cat" class="form-control" placeholder="VD: Tiêm nấm da..." value="${escapeHtml(existing?.customCategory || prefill?.customCategory || '')}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nhắc tiêm lại sau</label>
+            <select id="rec-remind" class="form-control" onchange="updateNextDatePreview()">
+              ${VACCINE_REMIND_OPTIONS.map(o => `<option value="${o.value}" ${remindVal === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+            </select>
+            <div id="next-date-preview"></div>
+          </div>
+        `;
+      } else if (type === 'grooming') {
+        const remindVal = existing?.remindInterval || prefill?.remindInterval || 'none';
+        bodyHtml += `
+          <div class="form-group">
+            <label class="form-label">Ngày thực hiện *</label>
+            <input type="date" id="rec-date" class="form-control" value="${dateVal}" onchange="updateNextDatePreview()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dịch vụ (chọn nhiều)</label>
+            <div class="chip-group">
+              ${GROOMING_SERVICES.map(s => `<span class="chip ${formState.services.includes(s) ? 'selected' : ''}" onclick="toggleGroomingService('${s}', this)">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nơi thực hiện</label>
+            <div class="chip-group">
+              <span class="chip ${formState.location === 'Tự làm ở nhà' ? 'selected' : ''}" onclick="setGroomingLocation('Tự làm ở nhà', this)">🏠 Tự làm ở nhà</span>
+              <span class="chip ${formState.location === 'Ra tiệm' ? 'selected' : ''}" onclick="setGroomingLocation('Ra tiệm', this)">✂️ Ra tiệm</span>
+            </div>
+          </div>
+          <div class="form-group" id="shop-name-wrap" style="display:${formState.location === 'Ra tiệm' ? 'block' : 'none'};">
+            <label class="form-label">Tên tiệm / Spa</label>
+            <input type="text" id="rec-shop" class="form-control" placeholder="VD: Pet Spa Quận 1" value="${escapeHtml(existing?.shopName || '')}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nhắc lịch lần tới sau</label>
+            <select id="rec-remind" class="form-control" onchange="updateNextDatePreview()">
+              ${GROOMING_REMIND_OPTIONS.map(o => `<option value="${o.value}" ${remindVal === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+            </select>
+            <div id="next-date-preview"></div>
+          </div>
+        `;
+      } else if (type === 'meal') {
+        const mealTime = existing?.mealTime || 'Sáng';
+        bodyHtml += `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày *</label>
+              <input type="date" id="rec-date" class="form-control" value="${dateVal}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bữa ăn</label>
+              <select id="rec-mealtime" class="form-control">
+                ${MEAL_TIMES.map(m => `<option value="${m}" ${mealTime === m ? 'selected' : ''}>Bữa ${m}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tình trạng ăn</label>
+            <div class="chip-group">
+              ${EATING_STATUS.map(s => `<span class="chip ${formState.eatingStatus === s ? 'selected' : ''}" onclick="setEatingStatus('${s}', this)">${s}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (type === 'health') {
+        bodyHtml += `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày phát hiện / khám *</label>
+              <input type="date" id="rec-date" class="form-control" value="${dateVal}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trạng thái</label>
+              <div class="chip-group">
+                <span class="chip ${formState.healthStatus === 'Đang theo dõi' ? 'selected' : ''}" onclick="setHealthStatus('Đang theo dõi', this)">Đang theo dõi</span>
+                <span class="chip ${formState.healthStatus === 'Đã khỏi' ? 'selected' : ''}" onclick="setHealthStatus('Đã khỏi', this)">Đã khỏi</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Triệu chứng / Chẩn đoán *</label>
+            <input type="text" id="rec-title" class="form-control" placeholder="VD: Viêm da nhẹ, rối loạn tiêu hóa..." value="${escapeHtml(existing?.title || '')}" />
+          </div>
+        `;
+      } else if (type === 'weight') {
+        bodyHtml += `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày cân *</label>
+              <input type="date" id="rec-date" class="form-control" value="${dateVal}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cân nặng (kg) *</label>
+              <input type="number" step="0.05" inputmode="decimal" id="rec-weight" class="form-control" placeholder="VD: 4.2" value="${weightVal}" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (type !== 'weight') {
+        bodyHtml += `
+          <div class="form-row">
+            ${type !== 'meal' ? `
+              <div class="form-group">
+                <label class="form-label">Cân nặng (kg - tùy chọn)</label>
+                <input type="number" step="0.05" inputmode="decimal" id="rec-weight" class="form-control" placeholder="VD: 4.5" value="${weightVal}" />
+              </div>
+            ` : ''}
+            <div class="form-group" style="${type === 'meal' ? 'grid-column: 1 / -1;' : ''}">
+              <label class="form-label">Số tiền (VNĐ - tùy chọn)</label>
+              <input type="text" inputmode="numeric" id="rec-cost" class="form-control" placeholder="VD: 250.000" value="${costVal}" oninput="this.value = formatNumberInput(this.value)" />
+            </div>
+          </div>
+        `;
+      }
+
+      const notePlaceholders = {
+        vaccine: 'Tên thuốc, phòng khám, phản ứng sau tiêm...',
+        grooming: 'Ghi chú kiểu lông, tình trạng da...',
+        meal: 'Hôm nay ăn gì? VD: Hạt trộn ức gà luộc + bí đỏ...',
+        health: 'Đơn thuốc, liều uống, lịch tái khám...',
+        weight: 'Ghi chú thêm...'
+      };
+      bodyHtml += `
+        <div class="form-group">
+          <label class="form-label">${type === 'meal' ? 'Hôm nay ăn gì?' : 'Ghi chú'}</label>
+          <textarea id="rec-note" class="form-control" placeholder="${notePlaceholders[type]}">${escapeHtml(noteVal)}</textarea>
+        </div>
+      `;
+
+      // Dual Photo Uploader for ALL non-weight records (vaccine, grooming, meal, health)
+      if (type !== 'weight') {
+        bodyHtml += `
+          <div class="form-group">
+            <label class="form-label">Hình ảnh đính kèm</label>
+            <div class="photo-actions-row">
+              <label class="photo-picker-btn">
+                <span>🖼️ Thư viện (chọn nhiều)</span>
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkPhotos(event)" />
+              </label>
+              <label class="photo-picker-btn camera-btn">
+                <span>📷 Chụp ảnh</span>
+                <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkPhotos(event)" />
+              </label>
+            </div>
+            <div id="photo-preview-container"></div>
+          </div>
+        `;
+      }
+
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${titles[type]}</h3>
+          <button class="icon-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">${bodyHtml}</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" style="flex:1;" onclick="closeModal()">Hủy</button>
+          <button class="btn btn-primary" id="btn-save-record" style="flex:2;" onclick="saveRecord()">Lưu lại</button>
+        </div>
+      `);
+
+      if (type === 'vaccine' || type === 'grooming') updateNextDatePreview();
+      if (type !== 'weight') renderPhotoPreviewGrid();
+    }
+
+    function toggleFormPet(petId, allowMulti) {
+      if (!allowMulti) formState.petIds = [petId];
+      else {
+        const idx = formState.petIds.indexOf(petId);
+        if (idx >= 0) formState.petIds.splice(idx, 1);
+        else formState.petIds.push(petId);
+      }
+      document.querySelectorAll('#pet-check-grid .pet-check-card').forEach(el => {
+        el.classList.toggle('selected', formState.petIds.includes(el.dataset.petId));
+      });
+    }
+
+    function toggleSelectAllPets() {
+      formState.petIds = (formState.petIds.length === state.pets.length) ? [] : state.pets.map(p => p.id);
+      document.querySelectorAll('#pet-check-grid .pet-check-card').forEach(el => {
+        el.classList.toggle('selected', formState.petIds.includes(el.dataset.petId));
+      });
+    }
+
+    function toggleCustomCat() {
+      const val = document.getElementById('rec-category').value;
+      document.getElementById('custom-cat-wrap').style.display = val === 'Khác' ? 'block' : 'none';
+    }
+
+    function toggleGroomingService(service, el) {
+      const idx = formState.services.indexOf(service);
+      if (idx >= 0) formState.services.splice(idx, 1);
+      else formState.services.push(service);
+      el.classList.toggle('selected');
+    }
+
+    function setGroomingLocation(loc, el) {
+      formState.location = loc;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('shop-name-wrap').style.display = loc === 'Ra tiệm' ? 'block' : 'none';
+    }
+
+    function setEatingStatus(st, el) {
+      formState.eatingStatus = st;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function setHealthStatus(st, el) {
+      formState.healthStatus = st;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function updateNextDatePreview() {
+      const dateVal = document.getElementById('rec-date')?.value;
+      const remindVal = document.getElementById('rec-remind')?.value;
+      const box = document.getElementById('next-date-preview');
+      if (!box) return;
+      const next = calcNextDate(dateVal, remindVal);
+      box.innerHTML = next ? `<div class="next-date-preview">🔔 Dự kiến nhắc lại vào: ${formatDateVN(next)}</div>` : '';
+    }
+
+    // Parallel photo compression & APPEND to formState.photos
+    async function handleBulkPhotos(e) {
+      const files = Array.from(e.target.files || []);
+      e.target.value = ''; // reset so user can select again
+      if (!files.length) return;
+
+      formState.isCompressing = true;
+      renderPhotoPreviewGrid(`Đang nén ${files.length} ảnh...`);
+
+      try {
+        const compressed = await Promise.all(
+          files.map(file => compressImage(file, 900, 0.78).then(dataUrl => ({
+            id: uid('photo'),
+            dataUrl,
+            isNew: true
+          })))
+        );
+        formState.photos.push(...compressed);
+      } catch {
+        showToast('Có ảnh không thể đọc được');
+      } finally {
+        formState.isCompressing = false;
+        renderPhotoPreviewGrid();
+      }
+    }
+
+    function removeFormPhoto(idx) {
+      formState.photos.splice(idx, 1);
+      renderPhotoPreviewGrid();
+    }
+
+    function renderPhotoPreviewGrid(statusMsg = '') {
+      const container = document.getElementById('photo-preview-container');
+      if (!container) return;
+
+      const count = formState.photos.length;
+      let html = '';
+      if (count > 0 || statusMsg) {
+        html += `
+          <div class="photo-status-bar">
+            <span>${count > 0 ? `Đã chọn <strong>${count}</strong> ảnh` : ''}</span>
+            <span style="color:var(--primary); font-weight:600;">${escapeHtml(statusMsg)}</span>
+          </div>
+        `;
+      }
+      if (count > 0) {
+        html += `
+          <div class="photo-preview-grid">
+            ${formState.photos.map((p, idx) => `
+              <div class="photo-preview-item">
+                <img src="${p.dataUrl}" alt="Ảnh ${idx + 1}" />
+                <button type="button" class="photo-remove-btn" onclick="removeFormPhoto(${idx})" aria-label="Xóa ảnh">&times;</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    async function saveRecord() {
+      if (formState.isCompressing) return showToast('Vui lòng đợi nén ảnh xong...');
+      if (formState.petIds.length === 0) return showToast('Vui lòng chọn ít nhất 1 thú cưng');
+      const date = document.getElementById('rec-date').value;
+      if (!date) return showToast('Vui lòng chọn ngày');
+
+      const existing = formState.editId ? state.records.find(r => r.id === formState.editId) : null;
+      const weightInput = document.getElementById('rec-weight')?.value;
+      const weight = weightInput ? parseFloat(weightInput) : null;
+
+      if (formState.type === 'weight' && (!weight || weight <= 0)) {
+        return showToast('Vui lòng nhập cân nặng hợp lệ');
+      }
+      if (formState.type === 'health' && !document.getElementById('rec-title').value.trim()) {
+        return showToast('Vui lòng nhập triệu chứng / chẩn đoán');
+      }
+
+      // Save new photos into IndexedDB 'photos' store (single copy even for shared pets)
+      const photoIds = [];
+      for (const p of formState.photos) {
+        if (p.isNew) {
+          await dbPut('photos', { id: p.id, dataUrl: p.dataUrl });
+          state.photosMap.set(p.id, p.dataUrl);
+        }
+        photoIds.push(p.id);
+      }
+
+      const record = {
+        id: existing ? existing.id : uid('rec'),
+        petIds: [...formState.petIds],
+        date,
+        weight,
+        cost: document.getElementById('rec-cost') ? parseVND(document.getElementById('rec-cost').value) : 0,
+        note: document.getElementById('rec-note')?.value.trim() || '',
+        photoIds,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      if (formState.type === 'vaccine') {
+        record.category = document.getElementById('rec-category').value;
+        record.customCategory = document.getElementById('rec-custom-cat')?.value.trim() || '';
+        record.remindInterval = document.getElementById('rec-remind').value;
+        record.nextDate = calcNextDate(date, record.remindInterval);
+        record.reminderDone = existing?.reminderDone || false;
+      } else if (formState.type === 'grooming') {
+        record.services = formState.services.length ? [...formState.services] : ['Tắm vệ sinh'];
+        record.location = formState.location;
+        record.shopName = document.getElementById('rec-shop')?.value.trim() || '';
+        record.remindInterval = document.getElementById('rec-remind').value;
+        record.nextDate = calcNextDate(date, record.remindInterval);
+        record.reminderDone = existing?.reminderDone || false;
+      } else if (formState.type === 'meal') {
+        record.mealTime = document.getElementById('rec-mealtime').value;
+        record.eatingStatus = formState.eatingStatus;
+      } else if (formState.type === 'health') {
+        record.title = document.getElementById('rec-title').value.trim();
+        record.status = formState.healthStatus;
+      }
+
+      const storeName = TYPE_TO_STORE[formState.type];
+      await dbPut(storeName, record);
+
+      if (formState.previousRecordId) {
+        const prev = state.records.find(r => r.id === formState.previousRecordId);
+        if (prev) {
+          const prevClean = { ...prev, reminderDone: true };
+          delete prevClean.type;
+          await dbPut(TYPE_TO_STORE[prev.type], prevClean);
+        }
+      }
+
+      await loadAllData();
+      closeModal();
+      showToast('Đã lưu thành công!');
+      render();
+    }
+
+    /* ==========================================================================
+       12. SWIPEABLE LIGHTBOX GALLERY
+       ========================================================================== */
+    const galleryState = { urls: [], index: 0, touchStartX: 0 };
+
+    function openLightboxGallery(recordId, startIdx = 0) {
+      const rec = state.records.find(r => r.id === recordId);
+      if (!rec) return;
+      const urls = getRecordPhotoIds(rec).map(id => state.photosMap.get(id)).filter(Boolean);
+      if (!urls.length) return;
+      galleryState.urls = urls;
+      galleryState.index = Math.max(0, Math.min(startIdx, urls.length - 1));
+      updateLightboxView();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function updateLightboxView() {
+      const total = galleryState.urls.length;
+      document.getElementById('lightbox-img').src = galleryState.urls[galleryState.index];
+      document.getElementById('lightbox-counter').textContent = `${galleryState.index + 1} / ${total}`;
+      document.getElementById('lightbox-prev').style.display = total > 1 ? 'flex' : 'none';
+      document.getElementById('lightbox-next').style.display = total > 1 ? 'flex' : 'none';
+    }
+
+    function shiftLightbox(delta) {
+      const total = galleryState.urls.length;
+      if (total <= 1) return;
+      galleryState.index = (galleryState.index + delta + total) % total;
+      updateLightboxView();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       13. ACTIONS: REMINDERS, HEALTH TOGGLE, DELETE, BACKUP, SAMPLE DATA
+       ========================================================================== */
+    function handleExportICS(recordId) {
+      const r = state.records.find(x => x.id === recordId);
+      if (!r || !r.nextDate) return;
+      const petNames = (r.petIds || []).map(id => getPetById(id)?.name).filter(Boolean).join(', ');
+      const title = r.type === 'vaccine'
+        ? `[MYPET] ${r.category === 'Khác' ? r.customCategory : r.category} - ${petNames}`
+        : `[MYPET] ${(r.services || ['Tắm & Tỉa']).join(', ')} - ${petNames}`;
+      downloadICS(title, r.nextDate, r.note || 'Lịch nhắc từ ứng dụng MYPET');
+    }
+
+    function handleCompleteReminder(recordId) {
+      const r = state.records.find(x => x.id === recordId);
+      if (!r) return;
+      openRecordForm(r.type, {
+        petIds: r.petIds,
+        category: r.category,
+        customCategory: r.customCategory,
+        services: r.services,
+        remindInterval: r.remindInterval,
+        previousRecordId: r.id
+      });
+    }
+
+    async function toggleHealthStatus(recordId) {
+      const r = state.records.find(x => x.id === recordId);
+      if (!r) return;
+      const updated = { ...r, status: r.status === 'Đang theo dõi' ? 'Đã khỏi' : 'Đang theo dõi' };
+      delete updated.type;
+      await dbPut('medicals', updated);
+      await loadAllData();
+      showToast(`Đã chuyển sang: ${updated.status}`);
+      render();
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      window._pendingConfirm = onConfirm;
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${title}</h3>
+          <button class="icon-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body"><p style="margin:0;">${message}</p></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" style="flex:1;" onclick="closeModal()">Hủy</button>
+          <button class="btn btn-danger" style="flex:1;" onclick="closeModal(); window._pendingConfirm && window._pendingConfirm();">Xác nhận xóa</button>
+        </div>
+      `);
+    }
+
+    function confirmDeleteRecord(id, type) {
+      openConfirmModal('Xóa ghi chép?', 'Bạn có chắc muốn xóa mục này không?', async () => {
+        await dbDelete(TYPE_TO_STORE[type], id);
+        await loadAllData();
+        showToast('Đã xóa ghi chép');
+        render();
+      });
+    }
+
+    function confirmDeletePet(id) {
+      const pet = getPetById(id);
+      openConfirmModal('Xóa thú cưng?', `Xóa hồ sơ của <strong>${escapeHtml(pet?.name)}</strong>? Các ghi chép chỉ riêng bé này sẽ bị xóa.`, async () => {
+        await dbDelete('pets', id);
+        for (const r of state.records) {
+          if (r.petIds && r.petIds.includes(id)) {
+            const store = TYPE_TO_STORE[r.type];
+            const remaining = r.petIds.filter(pid => pid !== id);
+            if (remaining.length === 0) await dbDelete(store, r.id);
+            else {
+              const updated = { ...r, petIds: remaining };
+              delete updated.type;
+              await dbPut(store, updated);
+            }
+          }
+        }
+        await loadAllData();
+        showToast('Đã xóa thú cưng');
+        navigate('pets');
+      });
+    }
+
+    function confirmResetAll() {
+      openConfirmModal('Xóa tất cả dữ liệu?', 'Toàn bộ thú cưng, nhật ký và hình ảnh sẽ bị xóa vĩnh viễn.', async () => {
+        const stores = ['pets', 'vaccines', 'groomings', 'meals', 'medicals', 'weights', 'photos'];
+        await Promise.all(stores.map(s => dbClear(s)));
+        await loadAllData();
+        showToast('Đã xóa toàn bộ dữ liệu');
+        navigate('home');
+      });
+    }
+
+    async function exportBackup() {
+      const [pets, vaccines, groomings, meals, medicals, weights, photos] = await Promise.all([
+        dbGetAll('pets'), dbGetAll('vaccines'), dbGetAll('groomings'),
+        dbGetAll('meals'), dbGetAll('medicals'), dbGetAll('weights'), dbGetAll('photos')
+      ]);
+      const payload = { version: 2, app: 'MYPET', exportedAt: new Date().toISOString(), pets, vaccines, groomings, meals, medicals, weights, photos };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mypet-backup-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file sao lưu MYPET!');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data.pets)) return showToast('File sao lưu không hợp lệ');
+          const stores = ['pets', 'vaccines', 'groomings', 'meals', 'medicals', 'weights', 'photos'];
+          await Promise.all(stores.map(s => dbClear(s)));
+
+          for (const p of data.pets) await dbPut('pets', p);
+          // Support both v2 and legacy v1 backups
+          if (Array.isArray(data.records)) {
+            for (const r of data.records) {
+              const store = TYPE_TO_STORE[r.type];
+              if (store) await dbPut(store, { ...r, photoIds: getRecordPhotoIds(r) });
+            }
+          } else {
+            for (const r of (data.vaccines || [])) await dbPut('vaccines', r);
+            for (const r of (data.groomings || [])) await dbPut('groomings', r);
+            for (const r of (data.meals || [])) await dbPut('meals', r);
+            for (const r of (data.medicals || [])) await dbPut('medicals', r);
+            for (const r of (data.weights || [])) await dbPut('weights', r);
+          }
+          for (const img of (data.photos || data.images || [])) await dbPut('photos', img);
+
+          await loadAllData();
+          showToast('Khôi phục dữ liệu thành công!');
+          navigate('home');
+        } catch {
+          showToast('Lỗi đọc file sao lưu');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    async function createSampleData() {
+      const addDays = (delta) => {
+        const d = new Date();
+        d.setDate(d.getDate() + delta);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const p1 = { id: uid('pet'), name: 'Bông', species: 'Chó', breed: 'Poodle Trắng', birthDate: '2024-03-15', note: 'Thích ăn bí đỏ, sợ tiếng sấm.', createdAt: Date.now() - 3000 };
+      const p2 = { id: uid('pet'), name: 'Mochi', species: 'Mèo', breed: 'Anh lông ngắn', birthDate: '2023-08-10', note: 'Lười uống nước, thích pate cá ngừ.', createdAt: Date.now() - 2000 };
+      const p3 = { id: uid('pet'), name: 'Cậu Vàng', species: 'Chó', breed: 'Corgi', birthDate: '2025-09-01', note: 'Đang trong lịch tiêm 7 bệnh cho bé nhỏ.', createdAt: Date.now() - 1000 };
+
+      await Promise.all([dbPut('pets', p1), dbPut('pets', p2), dbPut('pets', p3)]);
+      await dbPut('vaccines', { id: uid('rec'), petIds: [p3.id], date: addDays(-25), category: 'Tiêm 7 bệnh', remindInterval: '3w', nextDate: addDays(-4), weight: 3.1, cost: 220000, note: 'Mũi 2 - Phòng khám Thú Y Sài Gòn', photoIds: [], createdAt: Date.now() - 900 });
+      await dbPut('vaccines', { id: uid('rec'), petIds: [p1.id, p2.id], date: addDays(-85), category: 'Sổ giun', remindInterval: '3m', nextDate: addDays(5), weight: null, cost: 160000, note: 'Uống Drontal định kỳ cho cả 2 bé', photoIds: [], createdAt: Date.now() - 800 });
+      await dbPut('groomings', { id: uid('rec'), petIds: [p1.id, p3.id], date: addDays(-10), services: ['Tắm vệ sinh', 'Cắt tỉa lông', 'Cắt móng'], location: 'Ra tiệm', shopName: 'Happy Paws Spa', remindInterval: '2w', nextDate: addDays(4), weight: null, cost: 450000, note: 'Tỉa gọn lông bàn chân và mặt', photoIds: [], createdAt: Date.now() - 700 });
+      await dbPut('meals', { id: uid('rec'), petIds: [p1.id, p2.id, p3.id], date: todayStr(), mealTime: 'Sáng', eatingStatus: 'Ăn hết', cost: 85000, note: 'Hạt trộn ức gà luộc xé nhỏ + bí đỏ hấp', photoIds: [], createdAt: Date.now() - 600 });
+      await dbPut('medicals', { id: uid('rec'), petIds: [p2.id], date: addDays(-3), title: 'Viêm tai nhẹ', status: 'Đang theo dõi', weight: 4.4, cost: 310000, note: 'Nhỏ thuốc tai ngày 2 lần sáng/tối trong 7 ngày', photoIds: [], createdAt: Date.now() - 500 });
+      await dbPut('weights', { id: uid('rec'), petIds: [p1.id], date: addDays(-60), weight: 3.8, note: 'Cân tại nhà', photoIds: [], createdAt: Date.now() - 400 });
+      await dbPut('weights', { id: uid('rec'), petIds: [p1.id], date: addDays(-30), weight: 4.1, note: 'Tăng cân đều', photoIds: [], createdAt: Date.now() - 300 });
+      await dbPut('weights', { id: uid('rec'), petIds: [p1.id], date: todayStr(), weight: 4.3, note: 'Cân sau khi ăn sáng', photoIds: [], createdAt: Date.now() - 200 });
+
+      await loadAllData();
+      showToast('Đã tạo 3 thú cưng mẫu!');
+      navigate('home');
+    }
+
+    /* ==========================================================================
+       14. EVENT LISTENERS & BOOTSTRAP
+       ========================================================================== */
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => navigate('pets'));
+    document.getElementById('btn-fab').addEventListener('click', openQuickMenu);
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.view));
+    });
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Lightbox click & touch swipe handlers
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => shiftLightbox(-1));
+    document.getElementById('lightbox-next').addEventListener('click', () => shiftLightbox(1));
+    document.getElementById('lightbox-stage').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-stage') closeLightbox();
+    });
+
+    const lbEl = document.getElementById('lightbox');
+    lbEl.addEventListener('touchstart', (e) => {
+      galleryState.touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - galleryState.touchStartX;
+      if (Math.abs(dx) > 45) shiftLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') shiftLightbox(-1);
+      else if (e.key === 'ArrowRight') shiftLightbox(1);
+    });
+
+    (async function init() {
+      initTheme();
+      setupPwaIconsAndManifest();
+      await migrateLegacyStoresIfNeeded();
+      await loadAllData();
+      render();
+    })();
+  </script>
+</body>
+</html>
